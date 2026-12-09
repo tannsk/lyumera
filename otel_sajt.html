@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отель «Северный сад» — уютная гостиница в центре города</title>
+<style>
+  :root {
+    --cream: #F7F2EA;
+    --sand: #E8DFD0;
+    --ink: #2E2A25;
+    --accent: #7A5C3E;
+    --accent-dark: #5C4430;
+    --green: #4A5D4E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  h1, h2, h3 { font-weight: normal; letter-spacing: 0.02em; }
+  h2 { font-size: 2rem; margin-bottom: 1rem; }
+  section { padding: 4rem 1.5rem; max-width: 1080px; margin: 0 auto; }
+  .label {
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  /* ---------- ШАПКА ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247,242,234,0.95);
+    border-bottom: 1px solid var(--sand);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 1.5rem;
+    font-family: Arial, sans-serif;
+  }
+  .logo { font-family: Georgia, serif; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--ink); text-decoration: none; margin-left: 1.4rem; font-size: 0.85rem;
+  }
+  nav a:hover { color: var(--accent); }
+  .btn {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-family: Arial, sans-serif; font-size: 0.9rem;
+    padding: 0.7rem 1.6rem; border-radius: 2px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  @media (max-width: 640px) { nav a:not(.btn) { display: none; } }
+  /* ---------- ОБЛОЖКА ---------- */
+  .hero {
+    max-width: none;
+    min-height: 82vh;
+    background:
+      linear-gradient(180deg, rgba(46,42,37,0.25), rgba(46,42,37,0.55)),
+      repeating-linear-gradient(45deg, #4A5D4E 0 60px, #43554a 60px 120px);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: var(--cream);
+    padding: 3rem 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.2; }
+  .hero p { max-width: 480px; margin: 1.2rem auto 2rem; opacity: 0.9; }
+  .hero .btn { background: var(--cream); color: var(--ink); }
+  .hero .btn:hover { background: var(--sand); }
+  /* ---------- ОТЕЛЕ ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+  .about-visual {
+    background: var(--sand);
+    min-height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 3.2rem;
+  }
+  .features { list-style: none; margin-top: 1.5rem; }
+  .features li { padding: 0.5rem 0 0.5rem 1.6rem; position: relative; }
+  .features li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  /* ---------- НОМЕРА ---------- */
+  .rooms { background: #F2ECE1; max-width: none; }
+  .rooms-inner { max-width: 1080px; margin: 0 auto; }
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  @media (max-width: 800px) { .room-grid { grid-template-columns: 1fr; } }
+  .room {
+    background: var(--cream); border: 1px solid var(--sand);
+    padding: 1.6rem; display: flex; flex-direction: column;
+  }
+  .room-visual {
+    background: var(--sand); min-height: 140px; margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center; color: var(--accent);
+  }
+  .room h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .room .meta { font-family: Arial, sans-serif; font-size: 0.8rem; color: #7a7368; margin-bottom: 0.8rem; }
+  .room .price { margin-top: auto; font-size: 1.25rem; color: var(--accent); }
+  .room .price small { font-size: 0.8rem; color: #7a7368; }
+  /* ---------- УСЛУГИ ---------- */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+  @media (max-width: 800px) { .services-grid { grid-template-columns: 1fr; } }
+  .services-grid h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .services-grid p { font-size: 0.95rem; color: #55504a; }
+  /* ---------- ОТЗЫВЫ ---------- */
+  .reviews { background: var(--green); color: var(--cream); max-width: none; }
+  .reviews-inner { max-width: 1080px; margin: 0 auto; }
+  .reviews .label { color: #C9D4C9; }
+  .review { margin: 2rem 0; border-left: 2px solid rgba(247,242,234,0.4); padding-left: 1.4rem; }
+  .review .who { font-family: Arial, sans-serif; font-size: 0.8rem; margin-top: 0.6rem; opacity: 0.8; }
+  /* ---------- БРОНИРОВАНИЕ ---------- */
+  .booking { text-align: center; }
+  .booking form {
+    max-width: 560px; margin: 2rem auto 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left;
+  }
+  .booking .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .booking form { grid-template-columns: 1fr; } }
+  .booking label { font-family: Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a7368; }
+  .booking input, .booking select, .booking textarea {
+    width: 100%; margin-top: 0.3rem; padding: 0.7rem;
+    border: 1px solid var(--sand); background: #fff;
+    font-family: Georgia, serif; font-size: 1rem; color: var(--ink);
+  }
+  .booking input:focus, .booking select:focus { outline: 2px solid var(--accent); }
+  /* ---------- ПОДВАЛ ---------- */
+  footer {
+    background: var(--ink); color: var(--sand);
+    padding: 3rem 1.5rem; font-family: Arial, sans-serif; font-size: 0.9rem;
+  }
+  .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+  footer a { color: var(--sand); text-decoration: none; }
+  footer a:hover { color: #fff; }
+  .note { font-size: 0.75rem; opacity: 0.6; margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Отель <span>«Северный сад»</span></a>
+  <nav>
+    <a href="#rooms">Номера</a>
+    <a href="#services">Услуги</a>
+    <a href="#reviews">Отзывы</a>
+    <a class="btn" href="#booking">Забронировать</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Тишина, которая<br>в пяти минутах от центра</h1>
+    <p>Небольшая гостиница на 12 номеров. Завтрак из локальных продуктов, библиотека с камином и виды на тополя за окном.</p>
+    <a class="btn" href="#booking">Проверить даты</a>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <div class="label">Об отеле</div>
+    <h2>Дом, в котором останавливаются, а не ночуют</h2>
+    <p>Мы открылись в отреставрированном купеческом особняке и постарались сохранить его характер: высокие потолки, деревянные лестницы, утренний свет из больших окон.</p>
+    <ul class="features">
+      <li>5 минут пешком до главной площади</li>
+      <li>Завтрак включён: свежая выпечка, фермерские сыры, чайный стол</li>
+      <li>Парковка во дворе и место для велосипедов</li>
+      <li>Бесшумная вентиляция и плотные шторы — обещаем крепкий сон</li>
+    </ul>
+  </div>
+  <div class="about-visual">❧</div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="rooms-inner">
+    <div class="label">Номера</div>
+    <h2>Три формата — на любой ритм поездки</h2>
+    <div class="room-grid">
+      <div class="room">
+        <div class="room-visual">✦</div>
+        <h3>Компакт</h3>
+        <div class="meta">12 м² · 1 гость · душ</div>
+        <p>Для тех, кто в городе на день-два и ценит простоту.</p>
+        <div class="price">3 200 ₽ <small>/ ночь</small></div>
+      </div>
+      <div class="room">
+        <div class="room-visual">✦✦</div>
+        <h3>Двухместный</h3>
+        <div class="meta">18 м² · 2 гостя · кровать 160 см</div>
+        <p>Наш самый популярный номер: мягкий свет, кресло у окна, чайник и хороший чай.</p>
+        <div class="price">4 600 ₽ <small>/ ночь</small></div>
+      </div>
+      <div class="room">
+        <div class="room-visual">✦✦✦</div>
+        <h3>Семейный люкс</h3>
+        <div class="meta">32 м² · до 4 гостей · две комнаты</div>
+        <p>Две спальни, детская кроватка по запросу, вид на сад.</p>
+        <div class="price">7 900 ₽ <small>/ ночь</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="label">Услуги</div>
+  <h2>Мелочи, которые замечаешь</h2>
+  <div class="services-grid">
+    <div>
+      <h3>Завтрак 7:00–11:00</h3>
+      <p>Смена меню каждые две недели. Без спешки: стол накрывают, а не ставят шведскую линию.</p>
+    </div>
+    <div>
+      <h3>Трансфер</h3>
+      <p>Встретим в аэропорту или на вокзале. Машина с детским креслом — по договорённости.</p>
+    </div>
+    <div>
+      <h3>Ранний заезд и поздний выезд</h3>
+      <p>Если номер свободен — бесплатно. Если занят, оставим вещи в камере хранения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="label">Отзывы</div>
+    <h2>Что говорят гости</h2>
+    <div class="review">
+      <p>«Тихо, чисто, завтрак — отдельный вид удовольствия. Вернёмся зимой.»</p>
+      <div class="who">Марина и Олег · Казань</div>
+    </div>
+    <div class="review">
+      <p>«Останавливаюсь в командировки каждые две недели. Ни разу не было очереди на ресепшен и халтуры с уборкой.»</p>
+      <div class="who">Дмитрий · Санкт-Петербург</div>
+    </div>
+    <div class="review">
+      <p>«Приехали с двумя детьми, поселили в люкс раньше срока заселения — спасли наш день.»</p>
+      <div class="who">Семья Ковалёвых · Екатеринбург</div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="label">Бронирование</div>
+  <h2>Забронируйте напрямую — это выгоднее</h2>
+  <p>Прямая бронь дешевле агрегаторов, и мы отвечаем лично, обычно в течение часа.</p>
+  <form action="mailto:booking@severny-sad.ru" method="post" enctype="text/plain">
+    <div><label>Имя</label><input type="text" name="name" required></div>
+    <div><label>Телефон</label><input type="tel" name="phone" required></div>
+    <div><label>Заезд</label><input type="date" name="checkin" required></div>
+    <div><label>Выезд</label><input type="date" name="checkout" required></div>
+    <div class="full"><label>Номер</label>
+      <select name="room">
+        <option>Компакт</option>
+        <option>Двухместный</option>
+        <option>Семейный люкс</option>
+      </select>
+    </div>
+    <div class="full"><label>Комментарий</label><textarea name="comment" rows="3" placeholder="Например: нужна детская кроватка"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Отправить заявку</button></div>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Отель «Северный сад»</strong><br>
+      ул. Садовая, 12 · центр города<br>
+      8 (800) 000-00-00 · booking@severny-sad.ru
+    </div>
+    <div>
+      Заезд с 14:00 · выезд до 12:00<br>
+      Дети любого возраста — приветствуются<br>
+      Животные — по предварительной договорённости
+    </div>
+  </div>
+  <div class="note">Демо-сайт для гостиницы. Замените тексты, контакты и цены на свои.</div>
+</footer>
+
+</body>
+</html>
